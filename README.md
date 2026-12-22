@@ -1,6 +1,6 @@
 # Rejestr części komputerowych (PWA)
 
-**Działająca aplikacja:** https://TWOJ-LOGIN.github.io/NAZWA-REPO/
+**Działająca aplikacja:** https://sznau2115.github.io/rejestr_czesci/
 
 ## Funkcje
 - dodawanie, edycja i usuwanie części (z cofnięciem), 
