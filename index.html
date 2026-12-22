@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rejestr części komputerowych</title>
+  <meta name="description" content="Ewidencja części komputerowych, działa także bez internetu.">
+  <meta name="theme-color" content="#0e4536">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./js/app.js"></script>
+  <script>
+    // Komunikat zamiast wiecznego „Uruchamianie…”, gdy skrypt się nie wczyta.
+    addEventListener('load', () => setTimeout(() => {
+      const el = document.getElementById('statusText');
+      if (el.textContent === 'Uruchamianie…') el.textContent = 'Nie udało się uruchomić. Sprawdź, czy obok index.html jest plik js/app.js.';
+    }, 4000));
+  </script>
+</head>
+<body>
+  <header class="board">
+    <div class="wrap">
+      <div class="topline">
+        <h1>Rejestr części</h1>
+        <div class="topactions">
+          <button id="installBtn" class="btn ghost" type="button" hidden>Zainstaluj</button>
+          <button id="addBtn" class="btn gold" type="button">Dodaj część</button>
+        </div>
+      </div>
+      <p id="summary" class="summary"></p>
+      <p id="status" class="status" role="status"><span class="led"></span><span id="statusText">Uruchamianie…</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <label class="grow">Szukaj
+        <input id="search" type="search" placeholder="nazwa, producent, numer seryjny" autocomplete="off">
+      </label>
+      <label>Kategoria
+        <select id="filterCategory"><option value="">Wszystkie</option></select>
+      </label>
+      <label>Sortuj
+        <select id="sort">
+          <option value="new">Ostatnio zmienione</option>
+          <option value="name">Nazwa A–Z</option>
+          <option value="value">Wartość malejąco</option>
+          <option value="warranty">Koniec gwarancji</option>
+        </select>
+      </label>
+    </div>
+
+    <ul id="list" class="list"></ul>
+
+    <div id="empty" class="empty" hidden>
+      <h2 id="emptyTitle"></h2>
+      <p id="emptyText"></p>
+    </div>
+
+    <footer class="backup">
+      <button id="exportCsv" class="btn plain" type="button">Eksportuj CSV</button>
+      <button id="exportJson" class="btn plain" type="button">Pobierz kopię (JSON)</button>
+      <button id="importBtn" class="btn plain" type="button">Wczytaj kopię</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </footer>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <form id="form" method="dialog">
+      <h2 id="dialogTitle">Nowa część</h2>
+      <div class="fields">
+        <label class="full">Nazwa / model
+          <input name="name" required maxlength="120" placeholder="np. Ryzen 7 7800X3D">
+        </label>
+        <label>Kategoria
+          <select name="category" required></select>
+        </label>
+        <label>Producent
+          <input name="maker" maxlength="80">
+        </label>
+        <label class="full">Numer seryjny
+          <input name="serial" maxlength="80" autocomplete="off">
+        </label>
+        <label>Ilość
+          <input name="qty" type="number" min="1" step="1" value="1" required inputmode="numeric">
+        </label>
+        <label>Cena za sztukę (zł)
+          <input name="price" type="number" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <label>Data zakupu
+          <input name="bought" type="date">
+        </label>
+        <label>Gwarancja do
+          <input name="warranty" type="date">
+        </label>
+        <label>Stan
+          <select name="state">
+            <option>Nowa</option><option>Używana</option><option>Uszkodzona</option>
+          </select>
+        </label>
+        <label>Gdzie jest
+          <select name="place">
+            <option>W magazynie</option><option>Zamontowana</option><option>W serwisie</option>
+          </select>
+        </label>
+        <label class="full">Uwagi
+          <textarea name="notes" rows="3" maxlength="500"></textarea>
+        </label>
+      </div>
+      <div class="formactions">
+        <button id="cancelBtn" class="btn plain" type="button">Anuluj</button>
+        <button class="btn green" type="submit">Zapisz część</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toastText"></span>
+    <button id="toastAction" class="btn gold small" type="button" hidden></button>
+  </div>
+
+  <noscript>Ta aplikacja wymaga włączonego JavaScriptu.</noscript>
+</body>
+</html>
